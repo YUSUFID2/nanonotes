@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NanoNotes — Hybrid AI Notes</title>
+  <meta name="description" content="Offline-first notes. Gemini Nano summarises on-device; Firebase AI Logic (Gemini cloud) is the fallback for long documents.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✎</span>
+      <div>
+        <h1>NanoNotes</h1>
+        <p class="subtitle">Offline-first notes · Hybrid AI</p>
+      </div>
+    </div>
+    <div class="ai-status">
+      <span id="aiBadge" class="badge off">Checking on-device AI…</span>
+      <p id="aiDetail" class="ai-detail"></p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search notes…" aria-label="Search notes">
+        <button id="newBtn" class="btn primary">+ New note</button>
+      </div>
+      <div class="sidebar-actions">
+        <button id="organizeBtn" class="btn ghost" title="Auto-tag every untagged note">Organise all</button>
+      </div>
+      <div id="notesList" class="notes-list" aria-live="polite"></div>
+      <p class="hint">Notes are stored locally in your browser (localStorage). Nothing leaves your device unless you use the cloud summary.</p>
+    </aside>
+
+    <section class="editor">
+      <input id="noteTitle" type="text" placeholder="Note title" aria-label="Note title" autocomplete="off">
+      <textarea id="noteBody" placeholder="Write your note here…" aria-label="Note body" rows="14"></textarea>
+
+      <div class="actions">
+        <button id="summarizeBtn" class="btn primary">Summarise (on-device)</button>
+        <button id="summarizeCloudBtn" class="btn">Summarise (cloud)</button>
+        <button id="tagBtn" class="btn">Auto-tag</button>
+        <button id="deleteBtn" class="btn danger" disabled>Delete</button>
+      </div>
+
+      <div class="summary-box">
+        <h2>Summary</h2>
+        <p id="summaryOut" class="summary-out">No summary yet.</p>
+        <p id="summarySource" class="summary-source"></p>
+        <p class="tags-line">Tags: <span id="noteTags">—</span></p>
+      </div>
+
+      <details class="how">
+        <summary>How the hybrid AI works</summary>
+        <ul>
+          <li><strong>On-device (default):</strong> Chrome's built-in Prompt API (Gemini Nano) summarises and tags your notes locally — no internet, no data leaves the device.</li>
+          <li><strong>Cloud fallback:</strong> for long documents while online, Firebase AI Logic (Gemini cloud) takes over. It is disabled until you fill <code>FIREBASE_CONFIG</code> in <code>app.js</code> — see README.</li>
+          <li><strong>Local fallback:</strong> if neither AI path is available, NanoNotes still summarises with a built-in extractive summariser, clearly labelled as local.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="status-bar">
+    <span id="statusBar">Loading…</span>
+    <span class="foot-note">NanoNotes · #BuildHybridAI · No data is sent anywhere unless you press “Summarise (cloud)”.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
